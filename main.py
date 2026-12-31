@@ -31,7 +31,7 @@ def validate(sentence: str) -> None:
         raise ValueError("an excuse must give its reason")
     lowered = sentence.lower()
     for banned in ("the bus", "the driver", "he drove", "she drove"):
-        if lowered.startswith(banned):
+        if banned in lowered:
             raise ValueError("sentence must not drift into narration")
 
 
